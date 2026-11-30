@@ -139,14 +139,27 @@
   </div>
   <p-dialog
     [(visible)]="dialogDetalhesVisivel"
-    header="Ordem de serviço"
+    [showHeader]="false"
     [modal]="true"
-    [style]="{ width: '620px' }"
+    [style]="{ width: 'min(680px, 94vw)' }"
     [draggable]="false"
     [breakpoints]="{ '640px': '94vw' }"
+    styleClass="client-dialog order-details-dialog"
     ><div class="detalhes" *ngIf="ordemDetalhes">
+      <header class="client-form-header order-details-header">
+        <div>
+          <span class="form-eyebrow">Detalhes <span aria-hidden="true">·</span> Ordem #{{ ordemDetalhes.id }}</span>
+          <h2>Ordem de serviço</h2>
+          <p>Informações do serviço, cliente e veículo.</p>
+        </div>
+        <button
+          class="form-close"
+          type="button"
+          aria-label="Fechar detalhes da ordem"
+          (click)="dialogDetalhesVisivel = false"
+        ><i class="pi pi-times" aria-hidden="true"></i></button>
+      </header>
       <div class="detalhe-header">
-        <span class="ordem-id">Ordem #{{ ordemDetalhes.id }}</span>
         <div class="detalhe-status-valor">
           <p-tag
             [value]="getStatusLabel(ordemDetalhes.status)"
@@ -214,12 +227,13 @@
       </div>
     </div>
     <ng-template pTemplate="footer"
-      ><div class="dialog-footer">
+      ><div class="dialog-divider" aria-hidden="true"></div>
+      <div class="dialog-actions">
         <p-button
           label="Fechar"
           icon="pi pi-times"
-          severity="secondary"
           [outlined]="true"
+          styleClass="cancel-button"
           (onClick)="dialogDetalhesVisivel = false"
         /><p-button
           *ngIf="ordemDetalhes && podeEditar(ordemDetalhes.status)"
@@ -267,13 +281,13 @@
               [(ngModel)]="ordemSelecionada.descricao"
               rows="4"
               minlength="3"
-              maxlength="700"
+              maxlength="249"
               [autoResize]="true"
               placeholder="Descreva os serviços, sintomas e observações"
               aria-describedby="ordem-descricao-help"
             ></textarea>
           </div>
-          <small id="ordem-descricao-help" class="field-help">De 3 a 700 caracteres.</small>
+          <small id="ordem-descricao-help" class="field-help">De 3 a 250 caracteres.</small>
         </div>
 
         <div class="field">

@@ -2,7 +2,10 @@
   <p-toast />
   <header class="page-header">
     <div>
-      <span class="page-eyebrow">Administração</span>
+      <nav class="page-breadcrumb" aria-label="Localização">
+        <span>OficinaTech</span><i class="pi pi-angle-right" aria-hidden="true"></i><span>Administração</span>
+      </nav>
+      <span class="page-eyebrow">Gestão da oficina</span>
       <h1 id="usuarios-title">Usuários</h1>
       <p>Gerencie os acessos administrativos do sistema.</p>
     </div>
@@ -18,128 +21,187 @@
         [(ngModel)]="busca"
         placeholder="Buscar por nome ou e-mail"
         aria-label="Buscar usuários" /></label
-    ><span class="result-count" aria-live="polite"
-      >{{ usuariosFiltrados.length }}
-      {{ usuariosFiltrados.length === 1 ? "usuário" : "usuários" }}</span
-    >
+    ><div class="toolbar-meta">
+      <span class="result-count" aria-live="polite">
+        <strong>{{ usuariosFiltrados.length.toString().padStart(2, '0') }}</strong>
+        {{ usuariosFiltrados.length === 1 ? 'usuário encontrado' : 'usuários encontrados' }}
+      </span>
+      <p-button
+        icon="pi pi-refresh"
+        [text]="true"
+        severity="secondary"
+        aria-label="Atualizar lista de usuários"
+        [disabled]="carregando"
+        (onClick)="listar()"
+      />
+    </div>
   </div>
   <div class="table-card">
+    <div class="list-heading">
+      <span>Acessos cadastrados</span>
+      <span>Usuários e perfis</span>
+    </div>
     <p-table
       [value]="usuariosFiltrados"
       [loading]="carregando"
       [paginator]="true"
       [rows]="10"
-      styleClass="p-datatable-striped"
       [rowHover]="true"
       responsiveLayout="scroll"
+      styleClass="users-table"
       ><ng-template pTemplate="header"
         ><tr>
-          <th scope="col">Nome</th>
+          <th scope="col">Usuário</th>
           <th scope="col">E-mail</th>
-          <th scope="col">Perfil</th>
+          <th scope="col">Perfil de acesso</th>
         </tr></ng-template
       ><ng-template pTemplate="body" let-usuario
         ><tr>
-          <td data-label="Nome">{{ usuario.nome }}</td>
-          <td data-label="E-mail">{{ usuario.email }}</td>
+          <td data-label="Usuário">
+            <div class="user-identity">
+              <span class="user-avatar" aria-hidden="true">{{ iniciais(usuario.nome) }}</span>
+              <span><strong>{{ usuario.nome }}</strong><small>Acesso cadastrado</small></span>
+            </div>
+          </td>
+          <td data-label="E-mail" class="user-email">{{ usuario.email }}</td>
           <td data-label="Perfil">
             <p-tag
+              styleClass="user-role-tag"
               [value]="usuario.perfil === 'ADMIN' ? 'Administrador' : 'Usuário'"
               [severity]="getPerfilSeverity(usuario.perfil)"
             />
           </td></tr></ng-template
       ><ng-template pTemplate="emptymessage"
         ><tr>
-          <td colspan="3" class="empty-state">Nenhum usuário encontrado.</td>
+          <td colspan="3" class="empty-state">
+            <i class="pi pi-users" aria-hidden="true"></i>
+            <strong>Nenhum usuário encontrado</strong>
+            <span>Cadastre um usuário ou ajuste a busca.</span>
+          </td>
         </tr></ng-template
+      ><ng-template pTemplate="paginatorleft" let-state
+        ><span class="paginator-total" aria-live="polite">
+          Mostrando {{ state.totalRecords === 0 ? 0 : state.first + 1 }}–{{ state.first + state.rows < state.totalRecords ? state.first + state.rows : state.totalRecords }} de {{ state.totalRecords }} usuários
+        </span></ng-template
       ></p-table
     >
   </div>
   <p-dialog
     [(visible)]="dialogVisivel"
-    header="Novo Usuário"
+    [showHeader]="false"
     [modal]="true"
-    [style]="{ width: '680px' }"
+    [style]="{ width: 'min(680px, 94vw)' }"
     [draggable]="false"
     [breakpoints]="{ '640px': '94vw' }"
-    ><div class="p-fluid form-grid">
-      <div class="field full-width">
-        <label for="usuario-nome">Nome</label
-        ><input
-          id="usuario-nome"
-          pInputText
-          type="text"
-          [(ngModel)]="usuarioSelecionado.nome"
-          autocomplete="name"
-          [attr.aria-invalid]="
-            formularioEnviado && !usuarioSelecionado.nome.trim()
-          "
-        />
+    styleClass="client-dialog user-dialog"
+    ><div class="user-form-content">
+      <header class="client-form-header">
+        <div>
+          <span class="form-eyebrow">Acesso <span aria-hidden="true">·</span> 04</span>
+          <h2>Novo usuário</h2>
+          <p>Cadastre as credenciais e o perfil de acesso ao sistema.</p>
+        </div>
+        <button
+          class="form-close"
+          type="button"
+          aria-label="Fechar formulário"
+          [disabled]="salvando"
+          (click)="dialogVisivel = false"
+        ><i class="pi pi-times" aria-hidden="true"></i></button>
+      </header>
+
+      <div class="form-section-heading">
+        <strong>Dados de acesso</strong>
+        <span>4 campos obrigatórios</span>
       </div>
-      <div class="field full-width">
-        <label for="usuario-email">E-mail</label
-        ><input
-          id="usuario-email"
-          pInputText
-          type="email"
-          [(ngModel)]="usuarioSelecionado.email"
-          autocomplete="email"
-          placeholder="usuario@oficina.com"
-          [attr.aria-invalid]="
-            formularioEnviado && !emailValido(usuarioSelecionado.email.trim())
-          "
-        />
-      </div>
-      <div class="field">
-        <label for="usuario-senha">Senha</label
-        ><p-password
-          inputId="usuario-senha"
-          [(ngModel)]="usuarioSelecionado.senha"
-          [feedback]="false"
-          [toggleMask]="true"
-          autocomplete="new-password"
-          styleClass="w-full"
-          [attr.aria-invalid]="formularioEnviado && !usuarioSelecionado.senha"
-        />
-      </div>
-      <div class="field">
-        <label for="usuario-perfil">Perfil</label
-        ><p-dropdown
-          inputId="usuario-perfil"
-          [options]="perfilOptions"
-          [(ngModel)]="usuarioSelecionado.perfil"
-          optionLabel="label"
-          optionValue="value"
-          styleClass="w-full"
-          panelStyleClass="comfortable-dropdown-panel"
-          appendTo="body"
-        />
+
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="usuario-nome">Nome completo <span aria-hidden="true">*</span></label>
+          <div class="input-with-icon" [class.input-invalid]="formularioEnviado && campoNomeInvalido()">
+            <i class="pi pi-user" aria-hidden="true"></i>
+            <input
+              id="usuario-nome"
+              name="nome"
+              pInputText
+              type="text"
+              [(ngModel)]="usuarioSelecionado.nome"
+              autocomplete="name"
+              aria-describedby="usuario-nome-error"
+              [attr.aria-invalid]="formularioEnviado && campoNomeInvalido()"
+            />
+          </div>
+          <small *ngIf="formularioEnviado && campoNomeInvalido()" id="usuario-nome-error" class="field-error" role="alert">Informe o nome do usuário.</small>
+        </div>
+        <div class="field field--full">
+          <label for="usuario-email">E-mail <span aria-hidden="true">*</span></label>
+          <div class="input-with-icon" [class.input-invalid]="formularioEnviado && campoEmailInvalido()">
+            <i class="pi pi-envelope" aria-hidden="true"></i>
+            <input
+              id="usuario-email"
+              name="email"
+              pInputText
+              type="email"
+              [(ngModel)]="usuarioSelecionado.email"
+              autocomplete="email"
+              placeholder="usuario@oficina.com"
+              aria-describedby="usuario-email-error"
+              [attr.aria-invalid]="formularioEnviado && campoEmailInvalido()"
+            />
+          </div>
+          <small *ngIf="formularioEnviado && campoEmailInvalido()" id="usuario-email-error" class="field-error" role="alert">Informe um e-mail válido.</small>
+        </div>
+        <div class="field">
+          <label for="usuario-senha">Senha <span aria-hidden="true">*</span></label>
+          <div class="input-with-icon password-with-icon" [class.input-invalid]="formularioEnviado && campoSenhaInvalida()">
+            <i class="pi pi-lock" aria-hidden="true"></i>
+            <p-password
+              inputId="usuario-senha"
+              [(ngModel)]="usuarioSelecionado.senha"
+              [feedback]="false"
+              [toggleMask]="true"
+              autocomplete="new-password"
+              styleClass="w-full user-password"
+              aria-describedby="usuario-senha-help usuario-senha-error"
+            />
+          </div>
+          <small id="usuario-senha-help" class="field-help">A senha será usada para acessar o sistema.</small>
+          <small *ngIf="formularioEnviado && campoSenhaInvalida()" id="usuario-senha-error" class="field-error" role="alert">Informe uma senha para continuar.</small>
+        </div>
+        <div class="field">
+          <label for="usuario-perfil">Perfil de acesso <span aria-hidden="true">*</span></label>
+          <div class="input-with-icon dropdown-with-icon">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <p-dropdown
+              inputId="usuario-perfil"
+              [options]="perfilOptions"
+              [(ngModel)]="usuarioSelecionado.perfil"
+              optionLabel="label"
+              optionValue="value"
+              styleClass="w-full user-profile-dropdown"
+              panelStyleClass="comfortable-dropdown-panel"
+              appendTo="body"
+            />
+          </div>
+          <small class="field-help">Define as permissões de acesso.</small>
+        </div>
       </div>
     </div>
-    <p
-      *ngIf="
-        formularioEnviado &&
-        (!usuarioSelecionado.nome.trim() ||
-          !emailValido(usuarioSelecionado.email.trim()) ||
-          !usuarioSelecionado.senha)
-      "
-      class="form-error"
-      role="alert"
-    >
-      Preencha nome, e-mail válido e senha para continuar.
-    </p>
     <ng-template pTemplate="footer"
-      ><div class="dialog-actions">
+      ><div class="dialog-divider" aria-hidden="true"></div>
+      <div class="dialog-actions">
         <p-button
           label="Cancelar"
           icon="pi pi-times"
-          [text]="true"
-          severity="secondary"
+          [outlined]="true"
+          styleClass="cancel-button"
+          [disabled]="salvando"
           (onClick)="dialogVisivel = false"
         /><p-button
-          label="Salvar"
+          label="Cadastrar usuário"
           icon="pi pi-check"
           [loading]="salvando"
+          [disabled]="salvando"
           (onClick)="salvar()"
         /></div></ng-template
   ></p-dialog>

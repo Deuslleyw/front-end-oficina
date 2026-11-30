@@ -87,10 +87,10 @@ export class UsuariosComponent implements OnInit {
       email: this.usuarioSelecionado.email.trim(),
     };
     if (
-      !usuario.nome ||
-      !this.emailValido(usuario.email) ||
-      !usuario.senha ||
-      !usuario.perfil ||
+      this.campoNomeInvalido() ||
+      this.campoEmailInvalido() ||
+      this.campoSenhaInvalida() ||
+      !this.perfilValido(usuario.perfil) ||
       this.salvando
     )
       return;
@@ -131,6 +131,31 @@ export class UsuariosComponent implements OnInit {
 
   emailValido(email: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  campoNomeInvalido(): boolean {
+    return !this.usuarioSelecionado.nome.trim();
+  }
+
+  campoEmailInvalido(): boolean {
+    return !this.emailValido(this.usuarioSelecionado.email.trim());
+  }
+
+  campoSenhaInvalida(): boolean {
+    return !this.usuarioSelecionado.senha;
+  }
+
+  perfilValido(perfil: UsuarioRequest['perfil']): boolean {
+    return this.perfilOptions.some((option) => option.value === perfil);
+  }
+
+  iniciais(nome: string): string {
+    const partes = nome.trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return '—';
+    if (partes.length === 1) {
+      return partes[0].slice(0, 2).toLocaleUpperCase('pt-BR');
+    }
+    return `${partes[0][0]}${partes[partes.length - 1][0]}`.toLocaleUpperCase('pt-BR');
   }
 
   private mostrarErro(error: any, fallback: string): void {
