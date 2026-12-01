@@ -20,6 +20,7 @@ Aplicação web administrativa para gerenciamento de uma oficina, desenvolvida c
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Padrões de interface e acessibilidade](#padrões-de-interface-e-acessibilidade)
 - [Testes e build](#testes-e-build)
+- [Deploy na Netlify](#deploy-na-netlify)
 - [Configuração para outros ambientes](#configuração-para-outros-ambientes)
 - [Solução de problemas](#solução-de-problemas)
 - [Limitações conhecidas](#limitações-conhecidas)
@@ -222,6 +223,15 @@ npm run build
 ```
 
 O build gera os arquivos em `dist/oficina-frontend`. O Angular pode emitir um aviso de orçamento de bundle; isso não impede a geração quando o processo termina com sucesso.
+
+## Deploy na Netlify
+
+O `netlify.toml` configura o comando `npm run build` e publica `dist/oficina-frontend/browser`. Para fazer o deploy manual pelo painel da Netlify:
+
+1. Execute `npm run build`.
+2. Envie a pasta `dist/oficina-frontend/browser` em **Deploys > Deploy manually**.
+
+O arquivo `_redirects` nessa pasta direciona as rotas da aplicação para `index.html`, inclusive em deploy manual. A aplicação usa a API em `https://apirestoficinatech.onrender.com/api/v1`; confirme que o CORS da API permite o domínio Netlify publicado.
 
 ## Configuração para outros ambientes
 

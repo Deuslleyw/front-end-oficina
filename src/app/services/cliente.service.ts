@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { API_BASE_URL } from './api-base-url';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Cliente, ClienteRequest } from '../models/cliente';
@@ -8,7 +9,7 @@ import { Cliente, ClienteRequest } from '../models/cliente';
 })
 export class ClienteService {
 
-  private apiUrl = 'http://localhost:8080/api/v1/cliente';
+  private apiUrl = `${API_BASE_URL}/cliente`;
 
   constructor(private http: HttpClient) {}
 

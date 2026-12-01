@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { API_BASE_URL } from './api-base-url';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { OrdemServico, OrdemServicoRequest } from '../models/ordem-servico';
@@ -8,7 +9,7 @@ import { OrdemServico, OrdemServicoRequest } from '../models/ordem-servico';
 })
 export class OrdemServicoService {
 
-  private apiUrl = 'http://localhost:8080/api/v1/ordem-servico';
+  private apiUrl = `${API_BASE_URL}/ordem-servico`;
 
   constructor(private http: HttpClient) {}
 
