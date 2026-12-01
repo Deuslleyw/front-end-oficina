@@ -1,0 +1,128 @@
+<div id="ot-dashboard-preview" aria-label="Prévia do dashboard OficinaTech">
+  <style>
+    #ot-dashboard-preview {
+      --ot-bg: #151312;
+      --ot-surface: #1d1b1a;
+      --ot-surface-raised: #201e1d;
+      --ot-border: rgba(243, 242, 242, .17);
+      --ot-text: #f3f2f2;
+      --ot-muted: rgba(243, 242, 242, .58);
+      --ot-accent: #ff6b52;
+      color: var(--ot-text);
+      background: var(--ot-bg);
+      font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+      min-height: 640px;
+      width: 100%;
+    }
+    #ot-dashboard-preview * { box-sizing: border-box; }
+    #ot-dashboard-preview .app { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 640px; border: 1px solid var(--ot-border); background: var(--ot-bg); }
+    #ot-dashboard-preview .sidebar { display: flex; flex-direction: column; padding: 22px 14px; border-right: 1px solid var(--ot-border); background: #191716; }
+    #ot-dashboard-preview .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 24px; border-bottom: 1px solid var(--ot-border); }
+    #ot-dashboard-preview .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; color: #fff; background: #ec3013; font-size: 12px; font-weight: 700; }
+    #ot-dashboard-preview .brand-name { font-size: 12px; font-weight: 700; letter-spacing: .13em; }
+    #ot-dashboard-preview .nav-label { margin: 24px 8px 9px; color: var(--ot-muted); font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    #ot-dashboard-preview .nav-item { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; color: rgba(243,242,242,.68); font-size: 12px; }
+    #ot-dashboard-preview .nav-item.active { color: #fff; border-left: 2px solid var(--ot-accent); background: rgba(236,48,19,.11); }
+    #ot-dashboard-preview .nav-icon { width: 17px; color: var(--ot-accent); text-align: center; }
+    #ot-dashboard-preview .sidebar-foot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--ot-border); color: var(--ot-muted); font-size: 10px; }
+    #ot-dashboard-preview .main { min-width: 0; }
+    #ot-dashboard-preview .topbar { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--ot-border); background: rgba(21,19,18,.94); }
+    #ot-dashboard-preview .crumb { color: var(--ot-muted); font-size: 11px; letter-spacing: .1em; }
+    #ot-dashboard-preview .crumb b { color: var(--ot-accent); padding: 0 8px; }
+    #ot-dashboard-preview .user { display: flex; align-items: center; gap: 9px; color: rgba(243,242,242,.78); font-size: 11px; }
+    #ot-dashboard-preview .avatar { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--ot-border); color: var(--ot-accent); }
+    #ot-dashboard-preview .content { padding: 26px 28px 32px; background-image: radial-gradient(ellipse 400px 240px at 100% 0%,rgba(236,48,19,.10),transparent 75%),linear-gradient(rgba(243,242,242,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(243,242,242,.018) 1px,transparent 1px); background-size: auto,64px 64px,64px 64px; }
+    #ot-dashboard-preview .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding-bottom: 18px; border-bottom: 2px solid rgba(243,242,242,.55); }
+    #ot-dashboard-preview .eyebrow { margin: 0 0 7px; color: var(--ot-accent); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    #ot-dashboard-preview h1 { margin: 0; font-size: clamp(25px,3vw,34px); font-weight: 650; letter-spacing: -.045em; line-height: 1.08; }
+    #ot-dashboard-preview .subtitle { margin: 8px 0 0; color: rgba(243,242,242,.65); font-size: 12px; }
+    #ot-dashboard-preview .refresh { min-height: 36px; padding: 0 12px; color: var(--ot-text); border: 1px solid rgba(243,242,242,.28); background: rgba(243,242,242,.04); font: inherit; font-size: 11px; }
+    #ot-dashboard-preview .refresh span { margin-right: 7px; color: var(--ot-accent); }
+    #ot-dashboard-preview .filters { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 20px 0 22px; }
+    #ot-dashboard-preview .filter-set { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    #ot-dashboard-preview .filter-label { margin-right: 8px; color: var(--ot-muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    #ot-dashboard-preview .filter { padding: 7px 10px; color: rgba(243,242,242,.7); border: 1px solid var(--ot-border); background: transparent; font: inherit; font-size: 10px; }
+    #ot-dashboard-preview .filter.selected { color: #fff; border-color: #ec3013; background: rgba(236,48,19,.15); }
+    #ot-dashboard-preview .date-range { color: var(--ot-muted); font-size: 10px; }
+    #ot-dashboard-preview .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+    #ot-dashboard-preview h2 { margin: 0; font-size: 13px; font-weight: 600; }
+    #ot-dashboard-preview .section-meta { color: var(--ot-muted); font-size: 10px; }
+    #ot-dashboard-preview .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--ot-border); border-left: 1px solid var(--ot-border); }
+    #ot-dashboard-preview .metric { display: flex; min-height: 118px; min-width: 0; flex-direction: column; align-items: flex-start; padding: 13px 15px; border-right: 1px solid var(--ot-border); border-bottom: 1px solid var(--ot-border); background: rgba(243,242,242,.035); }
+    #ot-dashboard-preview .metric-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+    #ot-dashboard-preview .metric-icon { display: grid; width: 27px; height: 27px; place-items: center; color: var(--ot-accent); border: 1px solid rgba(236,48,19,.43); background: rgba(236,48,19,.09); font-size: 13px; }
+    #ot-dashboard-preview .metric-tag { overflow: hidden; color: var(--ot-muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    #ot-dashboard-preview .value { min-height: 30px; margin-top: auto; padding-top: 12px; font-size: 25px; font-weight: 650; letter-spacing: -.04em; }
+    #ot-dashboard-preview .metric-name { margin-top: 3px; color: rgba(243,242,242,.8); font-size: 11px; }
+    #ot-dashboard-preview .metric-context { margin-top: 4px; color: var(--ot-muted); font-size: 9px; }
+    #ot-dashboard-preview .charts { margin-top: 26px; }
+    #ot-dashboard-preview .charts-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    #ot-dashboard-preview .charts-head p { margin: 4px 0 0; color: var(--ot-muted); font-size: 10px; }
+    #ot-dashboard-preview .chart-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    #ot-dashboard-preview .chart { min-width: 0; padding: 14px 15px 12px; border: 1px solid var(--ot-border); background: rgba(243,242,242,.035); }
+    #ot-dashboard-preview .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    #ot-dashboard-preview h3 { margin: 0; font-size: 11px; font-weight: 600; }
+    #ot-dashboard-preview .chart-head p { margin: 4px 0 0; color: var(--ot-muted); font-size: 9px; }
+    #ot-dashboard-preview .legend { display: flex; align-items: center; gap: 5px; color: rgba(243,242,242,.7); font-size: 9px; }
+    #ot-dashboard-preview .legend i { width: 7px; height: 7px; background: var(--ot-accent); border-radius: 50%; }
+    #ot-dashboard-preview .chart-empty { display: grid; min-height: 145px; place-content: center; gap: 5px; margin-top: 8px; border-top: 1px solid rgba(243,242,242,.08); color: var(--ot-muted); text-align: center; }
+    #ot-dashboard-preview .chart-empty b { color: rgba(243,242,242,.82); font-size: 10px; font-weight: 500; }
+    #ot-dashboard-preview .chart-empty span { font-size: 9px; }
+    @media (max-width: 760px) {
+      #ot-dashboard-preview .app { grid-template-columns: 62px minmax(0,1fr); }
+      #ot-dashboard-preview .sidebar { align-items: center; padding-inline: 6px; }
+      #ot-dashboard-preview .brand { padding-inline: 0; border-bottom: 0; }
+      #ot-dashboard-preview .brand-name,#ot-dashboard-preview .nav-label,#ot-dashboard-preview .nav-text,#ot-dashboard-preview .sidebar-foot { display:none; }
+      #ot-dashboard-preview .nav-item { justify-content:center; width:42px; padding:0; }
+      #ot-dashboard-preview .nav-item.active { border-left:0; border-bottom:2px solid var(--ot-accent); }
+      #ot-dashboard-preview .content { padding:20px 16px; }
+      #ot-dashboard-preview .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #ot-dashboard-preview .chart-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 440px) {
+      #ot-dashboard-preview .topbar { padding-inline:12px; }
+      #ot-dashboard-preview .content { padding:17px 11px; }
+      #ot-dashboard-preview .page-head { align-items:flex-start; flex-direction:column; }
+      #ot-dashboard-preview .refresh { min-height:38px; }
+      #ot-dashboard-preview .metrics { grid-template-columns:1fr; }
+      #ot-dashboard-preview .metric { min-height:100px; }
+      #ot-dashboard-preview .filter-label { width:100%; }
+      #ot-dashboard-preview .date-range { width:100%; }
+    }
+  </style>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand"><span class="brand-mark">OT</span><span class="brand-name">OFICINATECH</span></div>
+      <p class="nav-label">Menu</p>
+      <div class="nav-item active"><span class="nav-icon">◫</span><span class="nav-text">Visão geral</span></div>
+      <div class="nav-item"><span class="nav-icon">♙</span><span class="nav-text">Clientes</span></div>
+      <div class="nav-item"><span class="nav-icon">▱</span><span class="nav-text">Veículos</span></div>
+      <div class="nav-item"><span class="nav-icon">▤</span><span class="nav-text">Ordens de serviço</span></div>
+      <div class="sidebar-foot">Sistema de gestão</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">OFICINATECH <b>/</b> Dashboard</div><div class="user"><span class="avatar">U</span><span>Área administrativa</span></div></header>
+      <div class="content">
+        <header class="page-head"><div><p class="eyebrow">Painel</p><h1>Visão geral</h1><p class="subtitle">Acompanhe os cadastros e a atividade da oficina.</p></div><button class="refresh"><span>↻</span> Atualizar</button></header>
+        <section class="filters" aria-label="Filtros do dashboard"><div class="filter-set"><span class="filter-label">Período</span><button class="filter">Semana</button><button class="filter selected">Mês</button><button class="filter">Ano</button><button class="filter">Personalizado</button></div><span class="date-range">Período selecionado</span></section>
+        <div class="section-title"><h2>Indicadores da oficina</h2><span class="section-meta">Dados atuais</span></div>
+        <section class="metrics" aria-label="Indicadores da oficina">
+          <article class="metric"><div class="metric-top"><span class="metric-icon">♙</span><span class="metric-tag">Cadastros</span></div><strong class="value">—</strong><span class="metric-name">Clientes cadastrados</span><span class="metric-context">Total</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">▱</span><span class="metric-tag">Cadastros</span></div><strong class="value">—</strong><span class="metric-name">Veículos cadastrados</span><span class="metric-context">Total</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">▤</span><span class="metric-tag">Ordens de serviço</span></div><strong class="value">—</strong><span class="metric-name">Abertas agora</span><span class="metric-context">Status atual</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">◷</span><span class="metric-tag">Ordens de serviço</span></div><strong class="value">—</strong><span class="metric-name">Em andamento</span><span class="metric-context">Status atual</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">✓</span><span class="metric-tag">Ordens de serviço</span></div><strong class="value">—</strong><span class="metric-name">Concluídas</span><span class="metric-context">Status atual</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">×</span><span class="metric-tag">Ordens de serviço</span></div><strong class="value">—</strong><span class="metric-name">Canceladas</span><span class="metric-context">Status atual</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">↗</span><span class="metric-tag">No período</span></div><strong class="value">—</strong><span class="metric-name">Ordens criadas</span><span class="metric-context">Comparação com período anterior</span></article>
+          <article class="metric"><div class="metric-top"><span class="metric-icon">✓</span><span class="metric-tag">No período</span></div><strong class="value">—</strong><span class="metric-name">Ordens concluídas</span><span class="metric-context">Comparação com período anterior</span></article>
+        </section>
+        <section class="charts" aria-label="Evolução das ordens de serviço"><div class="charts-head"><div><h2>Evolução das ordens de serviço</h2><p>Distribuição no período selecionado</p></div></div>
+          <div class="chart-grid">
+            <article class="chart"><div class="chart-head"><div><h3>Ordens criadas</h3><p>Data de abertura</p></div><span class="legend"><i></i>Criadas</span></div><div class="chart-empty"><b>Aguardando dados do período</b><span>O gráfico usa as datas reais das ordens.</span></div></article>
+            <article class="chart"><div class="chart-head"><div><h3>Ordens concluídas</h3><p>Data de fechamento</p></div><span class="legend"><i></i>Concluídas</span></div><div class="chart-empty"><b>Aguardando dados do período</b><span>O gráfico usa as datas reais das ordens.</span></div></article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>

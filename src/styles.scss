@@ -13,6 +13,7 @@
   --surface-hover: rgba(243, 242, 242, 0.08);
   --text-color: #f3f2f2;
   --text-color-secondary: rgba(243, 242, 242, 0.66);
+  --page-title-size: clamp(1.75rem, 3vw, 2.5rem);
   --font-family: Archivo, Inter, Arial, sans-serif;
   --border-radius: 0;
 }
@@ -175,6 +176,50 @@ body {
   .comfortable-dropdown-panel {
     max-width: calc(100vw - 2rem);
   }
+}
+
+/* Dashboard: filtros, gráficos e estados seguem o tema escuro do sistema. */
+.dashboard .period-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding:1rem 1.1rem; margin-bottom:1.5rem; border:1px solid rgba(243,242,242,.2); background:rgba(243,242,242,.035); }
+.dashboard .period-control,.dashboard .custom-period label { display:flex; flex-direction:column; gap:.45rem; }
+.dashboard .control-label,.dashboard .custom-period label { color:rgba(243,242,242,.58); font-size:.65rem; }
+.dashboard .control-label { letter-spacing:.07em; text-transform:uppercase; }
+.dashboard .period-options,.dashboard .custom-period { display:flex; flex-wrap:wrap; gap:.35rem; }
+.dashboard .period-options button { min-height:2.25rem; padding:.4rem .7rem; color:rgba(243,242,242,.7); border:1px solid rgba(243,242,242,.18); background:transparent; cursor:pointer; font:inherit; font-size:.72rem; }
+.dashboard .period-options button:hover,.dashboard .period-options button.is-active { color:#fff; border-color:#ec3013; background:rgba(236,48,19,.16); }
+.dashboard .period-options button:focus-visible { outline:2px solid #ec3013; outline-offset:2px; }
+.dashboard .custom-period { gap:.6rem; }
+.dashboard .custom-period label { gap:.3rem; }
+.dashboard .custom-period input { min-height:2.25rem; padding:.35rem .5rem; color:#f3f2f2; color-scheme:dark; border:1px solid rgba(243,242,242,.22); border-radius:0; background:#151312; font:inherit; font-size:.72rem; }
+.dashboard .custom-period input:focus-visible { border-color:#ec3013; outline:2px solid rgba(236,48,19,.35); }
+.dashboard .period-caption { flex:0 0 auto; margin:0 0 .25rem; color:rgba(243,242,242,.58); font-size:.7rem; }
+.dashboard .period-caption--error { color:#ff7965; }
+.dashboard .metric-context { margin-top:.45rem; color:rgba(243,242,242,.48); font-size:.66rem; line-height:1.35; }
+.dashboard .metric-context.variation-positive { color:#77c69a; }
+.dashboard .metric-context.variation-negative { color:#ff7965; }
+.dashboard .charts-section { margin-top:2rem; }
+.dashboard .charts-heading { align-items:flex-start; margin-bottom:.9rem; }
+.dashboard .charts-heading h2 { margin:0; color:#f3f2f2; font-size:.95rem; font-weight:600; }
+.dashboard .charts-heading p { margin:.35rem 0 0; color:rgba(243,242,242,.52); font-size:.7rem; }
+.dashboard .charts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.dashboard .chart-card { min-width:0; padding:1rem 1.1rem 1.15rem; border:1px solid rgba(243,242,242,.2); background:rgba(243,242,242,.035); }
+.dashboard .chart-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; margin-bottom:.85rem; }
+.dashboard .chart-card-heading h3 { margin:0; color:#f3f2f2; font-size:.82rem; font-weight:600; }
+.dashboard .chart-card-heading p { margin:.3rem 0 0; color:rgba(243,242,242,.5); font-size:.66rem; }
+.dashboard .chart-key { display:inline-flex; flex:0 0 auto; align-items:center; gap:.4rem; color:rgba(243,242,242,.65); font-size:.65rem; }
+.dashboard .chart-key i { color:#ff6b52; }
+.dashboard .chart-key i { width:.55rem; height:.55rem; border-radius:50%; background:#ff6b52; }
+.dashboard .chart-canvas { position:relative; height:250px; }
+.dashboard .chart-empty { display:flex; min-height:11rem; align-items:center; justify-content:center; flex-direction:column; gap:.5rem; padding:1.5rem; border:1px dashed rgba(243,242,242,.24); color:rgba(243,242,242,.55); text-align:center; }
+.dashboard .chart-empty>i { color:#ff6b52; font-size:1.2rem; }
+.dashboard .chart-empty strong { color:#f3f2f2; font-size:.78rem; font-weight:600; }
+.dashboard .chart-empty span { max-width:32rem; font-size:.7rem; line-height:1.5; }
+@media (max-width:900px) { .dashboard .charts-grid { grid-template-columns:1fr; } }
+@media (max-width:560px) {
+  .dashboard .period-toolbar { align-items:stretch; flex-direction:column; }
+  .dashboard .period-caption { margin-top:.1rem; }
+  .dashboard .custom-period label { flex:1 1 8rem; }
+  .dashboard .chart-card { padding:.85rem; }
+  .dashboard .chart-canvas { height:220px; }
 }
 
 /* Confirmação de cancelamento de ordens: compacta e com folga no rodapé. */
@@ -1898,4 +1943,16 @@ body {
   .p-dialog.user-dialog .field--full {
     grid-column: auto;
   }
+}
+
+/* Um único tamanho responsivo para os títulos principais das páginas. */
+.dashboard .dashboard-header h1,
+.clientes-page .page-header h1,
+.veiculos-page .page-header h1,
+.ordens-page .page-header h1,
+.usuarios-page .page-header h1 {
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }

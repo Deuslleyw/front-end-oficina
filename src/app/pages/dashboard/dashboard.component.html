@@ -3,16 +3,9 @@
     <div>
       <p class="page-eyebrow">Painel</p>
       <h1 id="dashboard-title">Visão geral</h1>
-      <p class="page-description">
-        Acompanhe os cadastros e o andamento das ordens de serviço.
-      </p>
+      <p class="page-description">Acompanhe os cadastros e a atividade da oficina.</p>
     </div>
-    <button
-      class="refresh-button"
-      type="button"
-      [disabled]="carregando"
-      (click)="carregarDados()"
-    >
+    <button class="refresh-button" type="button" [disabled]="carregando" (click)="carregarDados()">
       <i class="pi pi-refresh" [class.is-spinning]="carregando" aria-hidden="true"></i>
       <span>Atualizar</span>
     </button>
@@ -20,83 +13,118 @@
 
   <div *ngIf="erroCarregamento" class="dashboard-error" role="alert">
     <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
-    <p>
-      Alguns dados não puderam ser carregados. Os indicadores indisponíveis são
-      exibidos como —.
-    </p>
+    <p>Alguns dados não puderam ser carregados. Os indicadores indisponíveis são exibidos como —.</p>
     <button type="button" (click)="carregarDados()">Tentar novamente</button>
   </div>
+
+  <section class="period-toolbar" aria-label="Filtros do dashboard">
+    <div class="period-control">
+      <span class="control-label">Período de análise</span>
+      <div class="period-options" role="group" aria-label="Selecionar período">
+        <button type="button" [class.is-active]="periodo === 'semana'" [attr.aria-pressed]="periodo === 'semana'" (click)="selecionarPeriodo('semana')">Semana</button>
+        <button type="button" [class.is-active]="periodo === 'mes'" [attr.aria-pressed]="periodo === 'mes'" (click)="selecionarPeriodo('mes')">Mês</button>
+        <button type="button" [class.is-active]="periodo === 'ano'" [attr.aria-pressed]="periodo === 'ano'" (click)="selecionarPeriodo('ano')">Ano</button>
+        <button type="button" [class.is-active]="periodo === 'personalizado'" [attr.aria-pressed]="periodo === 'personalizado'" (click)="selecionarPeriodo('personalizado')">Personalizado</button>
+      </div>
+    </div>
+    <div *ngIf="periodo === 'personalizado'" class="custom-period">
+      <label>
+        <span>De</span>
+        <input type="date" [(ngModel)]="dataInicioPersonalizada" (change)="atualizarPeriodoPersonalizado()" aria-label="Data inicial" />
+      </label>
+      <label>
+        <span>Até</span>
+        <input type="date" [(ngModel)]="dataFimPersonalizada" (change)="atualizarPeriodoPersonalizado()" aria-label="Data final" />
+      </label>
+    </div>
+    <p class="period-caption" *ngIf="!periodoInvalido">{{ descricaoPeriodo }}</p>
+    <p class="period-caption period-caption--error" *ngIf="periodoInvalido" role="alert">A data inicial deve ser anterior à data final.</p>
+  </section>
 
   <div class="metrics-heading">
     <h2>Indicadores da oficina</h2>
     <span *ngIf="carregando" role="status">Carregando dados da API…</span>
   </div>
 
-  <div class="metrics-grid" aria-label="Indicadores atuais">
+  <div class="metrics-grid" aria-label="Indicadores da oficina">
     <article class="metric-card">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-users" aria-hidden="true"></i></span>
-        <span class="metric-category">Cadastros</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : totalClientes === null ? '—' : totalClientes }}
-      </strong>
-      <span class="metric-label">Clientes</span>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-users" aria-hidden="true"></i></span><span class="metric-category">Cadastros</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : totalClientes === null ? '—' : totalClientes }}</strong>
+      <span class="metric-label">Clientes cadastrados</span>
+      <span class="metric-context">Total disponível na API</span>
     </article>
 
     <article class="metric-card">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-car" aria-hidden="true"></i></span>
-        <span class="metric-category">Cadastros</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : totalVeiculos === null ? '—' : totalVeiculos }}
-      </strong>
-      <span class="metric-label">Veículos</span>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-car" aria-hidden="true"></i></span><span class="metric-category">Cadastros</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : totalVeiculos === null ? '—' : totalVeiculos }}</strong>
+      <span class="metric-label">Veículos cadastrados</span>
+      <span class="metric-context">Total disponível na API</span>
     </article>
 
     <article class="metric-card metric-card--status">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-file-edit" aria-hidden="true"></i></span>
-        <span class="metric-category">Ordens de serviço</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : ordensAbertas === null ? '—' : ordensAbertas }}
-      </strong>
-      <span class="metric-label">Abertas</span>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-file-edit" aria-hidden="true"></i></span><span class="metric-category">Ordens de serviço</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensAbertas === null ? '—' : ordensAbertas }}</strong>
+      <span class="metric-label">Abertas agora</span>
+      <span class="metric-context">Status atual</span>
     </article>
 
     <article class="metric-card metric-card--status">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-spinner" aria-hidden="true"></i></span>
-        <span class="metric-category">Ordens de serviço</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : ordensEmAndamento === null ? '—' : ordensEmAndamento }}
-      </strong>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-spinner" aria-hidden="true"></i></span><span class="metric-category">Ordens de serviço</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensEmAndamento === null ? '—' : ordensEmAndamento }}</strong>
       <span class="metric-label">Em andamento</span>
+      <span class="metric-context">Status atual</span>
     </article>
 
     <article class="metric-card metric-card--status">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-check-circle" aria-hidden="true"></i></span>
-        <span class="metric-category">Ordens de serviço</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : ordensConcluidas === null ? '—' : ordensConcluidas }}
-      </strong>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-check-circle" aria-hidden="true"></i></span><span class="metric-category">Ordens de serviço</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensConcluidas === null ? '—' : ordensConcluidas }}</strong>
       <span class="metric-label">Concluídas</span>
+      <span class="metric-context">Status atual</span>
     </article>
 
     <article class="metric-card metric-card--status">
-      <div class="metric-topline">
-        <span class="metric-icon"><i class="pi pi-times-circle" aria-hidden="true"></i></span>
-        <span class="metric-category">Ordens de serviço</span>
-      </div>
-      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">
-        {{ carregando ? '' : ordensCanceladas === null ? '—' : ordensCanceladas }}
-      </strong>
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-times-circle" aria-hidden="true"></i></span><span class="metric-category">Ordens de serviço</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensCanceladas === null ? '—' : ordensCanceladas }}</strong>
       <span class="metric-label">Canceladas</span>
+      <span class="metric-context">Status atual</span>
+    </article>
+
+    <article class="metric-card metric-card--period">
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-folder-open" aria-hidden="true"></i></span><span class="metric-category">No período</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensCriadasNoPeriodo === null ? '—' : ordensCriadasNoPeriodo }}</strong>
+      <span class="metric-label">Ordens criadas</span>
+      <span class="metric-context" [ngClass]="getClasseVariacao(variacaoOrdensCriadas)">{{ formatarVariacao(variacaoOrdensCriadas) }} vs. período anterior</span>
+    </article>
+
+    <article class="metric-card metric-card--period">
+      <div class="metric-topline"><span class="metric-icon"><i class="pi pi-check-square" aria-hidden="true"></i></span><span class="metric-category">No período</span></div>
+      <strong class="metric-value" [class.is-loading]="carregando" aria-live="polite">{{ carregando ? '' : ordensConcluidasNoPeriodo === null ? '—' : ordensConcluidasNoPeriodo }}</strong>
+      <span class="metric-label">Ordens concluídas</span>
+      <span class="metric-context" [ngClass]="getClasseVariacao(variacaoOrdensConcluidas)">{{ formatarVariacao(variacaoOrdensConcluidas) }} vs. período anterior</span>
     </article>
   </div>
+
+  <section class="charts-section" aria-labelledby="charts-title">
+    <div class="metrics-heading charts-heading">
+      <div><h2 id="charts-title">Evolução das ordens de serviço</h2><p>Dados do período: {{ descricaoPeriodo }}</p></div>
+      <span *ngIf="carregando" role="status">Atualizando gráficos…</span>
+    </div>
+
+    <div class="charts-grid">
+      <article class="chart-card">
+        <div class="chart-card-heading"><div><h3>Ordens criadas</h3><p>Distribuição pela data de abertura</p></div><span class="chart-key"><i></i> Criadas</span></div>
+        <div class="chart-canvas"><canvas #ordensAbertasCanvas aria-label="Gráfico de linha de ordens criadas por período"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-card-heading"><div><h3>Ordens concluídas</h3><p>Distribuição pela data de fechamento</p></div><span class="chart-key"><i></i> Concluídas</span></div>
+        <div class="chart-canvas"><canvas #ordensConcluidasCanvas aria-label="Gráfico de barras de ordens concluídas por período"></canvas></div>
+      </article>
+    </div>
+    <div *ngIf="!possuiOrdens" class="chart-empty" role="status">
+        <i class="pi" [ngClass]="erroCarregamento ? 'pi-exclamation-circle' : 'pi-chart-line'" aria-hidden="true"></i>
+        <strong>{{ erroCarregamento ? 'Gráficos indisponíveis' : 'Nenhuma ordem com data neste período' }}</strong>
+        <span>{{ erroCarregamento ? 'Verifique a conexão com a API e tente atualizar.' : 'Os eixos permanecem visíveis; a série será desenhada quando houver ordens no intervalo selecionado.' }}</span>
+    </div>
+  </section>
+
 </section>

@@ -1,0 +1,56 @@
+<div id="oficina-chart-preview" aria-label="Prévia da correção dos gráficos da oficina">
+  <style>
+    #oficina-chart-preview {
+      --ot-bg: #151312;
+      --ot-panel: rgba(243, 242, 242, .035);
+      --ot-line: rgba(243, 242, 242, .16);
+      --ot-grid: rgba(243, 242, 242, .075);
+      --ot-text: #f3f2f2;
+      --ot-muted: rgba(243, 242, 242, .6);
+      --ot-accent: #ff6b52;
+      color: var(--ot-text);
+      font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+    #oficina-chart-preview * { box-sizing: border-box; }
+    #oficina-chart-preview .section { width: 100%; }
+    #oficina-chart-preview .heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin: 0 0 12px; }
+    #oficina-chart-preview h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    #oficina-chart-preview .period { margin-top: 3px; color: var(--ot-muted); font-size: 11px; }
+    #oficina-chart-preview .panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    #oficina-chart-preview .panel { min-width: 0; padding: 14px 15px 12px; border: 1px solid var(--ot-line); background: var(--ot-panel); }
+    #oficina-chart-preview .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    #oficina-chart-preview h3 { margin: 0; font-size: 12px; font-weight: 600; }
+    #oficina-chart-preview .sub { margin-top: 3px; color: var(--ot-muted); font-size: 10px; }
+    #oficina-chart-preview .legend { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; color: rgba(243,242,242,.78); font-size: 10px; }
+    #oficina-chart-preview .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ot-accent); }
+    #oficina-chart-preview .plot { position: relative; display: grid; height: 240px; grid-template-columns: 34px minmax(0,1fr); grid-template-rows: minmax(0,1fr) 22px; margin-top: 12px; }
+    #oficina-chart-preview .y-title { align-self: center; justify-self: center; color: var(--ot-muted); font-size: 9px; writing-mode: vertical-rl; transform: rotate(180deg); }
+    #oficina-chart-preview .grid { display: grid; grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(4,1fr); border-left: 1px solid rgba(243,242,242,.28); border-bottom: 1px solid rgba(243,242,242,.28); }
+    #oficina-chart-preview .grid i { border-top: 1px solid var(--ot-grid); border-right: 1px solid var(--ot-grid); }
+    #oficina-chart-preview .x-title { grid-column: 2; align-self: end; justify-self: center; color: var(--ot-muted); font-size: 9px; }
+    #oficina-chart-preview .empty { position: absolute; inset: 12px 0 24px 34px; display: grid; place-content: center; gap: 4px; padding: 12px; background: rgba(21,19,18,.72); text-align: center; }
+    #oficina-chart-preview .empty strong { color: var(--ot-text); font-size: 11px; font-weight: 500; }
+    #oficina-chart-preview .empty span { color: var(--ot-muted); font-size: 10px; }
+    @media (max-width: 700px) { #oficina-chart-preview .panels { grid-template-columns: 1fr; } }
+    @media (max-width: 380px) { #oficina-chart-preview .panel { padding: 11px; } #oficina-chart-preview .plot { height: 210px; } }
+  </style>
+  <section class="section" aria-labelledby="preview-charts-title">
+    <div class="heading"><div><h2 id="preview-charts-title">Evolução das ordens de serviço</h2><div class="period">Dados do período: 01/11/2026 a 30/11/2026</div></div></div>
+    <div class="panels">
+      <article class="panel" aria-label="Prévia de ordens criadas">
+        <div class="panel-head"><div><h3>Ordens criadas</h3><div class="sub">Distribuição pela data de abertura</div></div><span class="legend"><i class="dot"></i>Criadas</span></div>
+        <div class="plot" role="img" aria-label="Área do gráfico de ordens criadas; nenhum valor de API foi inserido nesta prévia">
+          <span class="y-title">Quantidade de ordens</span><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="x-title">Data de abertura</span>
+          <div class="empty"><strong>Escala e série exibidas pelo Chart.js</strong><span>As posições vêm de dataAbertura retornada pela API.</span></div>
+        </div>
+      </article>
+      <article class="panel" aria-label="Prévia de ordens concluídas">
+        <div class="panel-head"><div><h3>Ordens concluídas</h3><div class="sub">Distribuição pela data de fechamento</div></div><span class="legend"><i class="dot"></i>Concluídas</span></div>
+        <div class="plot" role="img" aria-label="Área do gráfico de ordens concluídas; nenhum valor de API foi inserido nesta prévia">
+          <span class="y-title">Quantidade de ordens</span><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="x-title">Data de fechamento</span>
+          <div class="empty"><strong>Escala e barras exibidas pelo Chart.js</strong><span>Usa dataFechamento das ordens concluídas na API.</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
